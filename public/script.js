@@ -29,6 +29,46 @@ function showError(msg) {
   show(errorArea);
 }
 
+const EKSTENSI = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+let barisData = null;
+
+// Excel dibaca langsung di browser; kolom: NIM | nama | kelas | mata_kuliah | M1..M14
+async function muatData() {
+  if (barisData) return barisData;
+  const res = await fetch('data.xlsx', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('Data nilai belum tersedia.');
+  const wb = XLSX.read(await res.arrayBuffer());
+  barisData = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null });
+  return barisData;
+}
+
+function cariMahasiswa(rows, nim) {
+  const milik = rows.filter(r => String(r.NIM).trim() === nim);
+  if (!milik.length) return null;
+  return {
+    nama: milik[0].nama,
+    kelas: milik[0].kelas,
+    mataKuliah: milik.map(r => ({
+      nama: r.mata_kuliah,
+      minggu: Array.from({ length: 14 }, (_, i) => {
+        const v = r[`M${i + 1}`];
+        return v === null || v === '' || isNaN(Number(v)) ? null : Number(v);
+      }),
+    })),
+  };
+}
+
+// Bukti dianggap ada bila bukti/NIM.<ext> bisa diambil sebagai gambar.
+// Setelah unggah, deploy ulang butuh ±1 menit, jadi dicatat juga di localStorage.
+async function adaBukti(nim) {
+  if (localStorage.getItem(`bukti-${nim}`)) return true;
+  const cek = await Promise.all(EKSTENSI.map(ext =>
+    fetch(`bukti/${nim}.${ext}`, { method: 'HEAD', cache: 'no-cache' })
+      .then(r => r.ok && (r.headers.get('content-type') || '').startsWith('image/'))
+      .catch(() => false)));
+  return cek.some(Boolean);
+}
+
 async function api(url, opts) {
   const res = await fetch(url, opts);
   const body = await res.json().catch(() => ({}));
@@ -117,7 +157,8 @@ function renderScores(mataKuliah) {
 async function tampilkanNilai() {
   show(loadingArea);
   setProgress(0);
-  const [data] = await Promise.all([api(`/api/nilai/${currentNim}`), new Promise(r => setTimeout(r, 1200))]);
+  await new Promise(r => setTimeout(r, 1200));
+  const data = cariMahasiswa(await muatData(), currentNim);
   $('studentName').textContent = data.nama;
   $('studentClass').textContent = data.kelas;
   const semua = rata(data.mataKuliah.flatMap(mk => mk.minggu));
@@ -142,8 +183,8 @@ async function performSearch() {
   if (!/^\d+$/.test(nim)) return showError('NIM harus angka.');
   currentNim = nim;
   try {
-    const { bukti } = await api(`/api/status/${nim}`);
-    if (bukti) return await tampilkanNilai();
+    if (!cariMahasiswa(await muatData(), nim)) return showError('NIM tidak ditemukan.');
+    if (await adaBukti(nim)) return await tampilkanNilai();
     resetUpload();
     show(uploadArea);
   } catch (e) {
@@ -177,6 +218,7 @@ uploadBtn.addEventListener('click', async () => {
   uploadBtn.textContent = 'Uploading...';
   try {
     await api(`/api/bukti/${currentNim}`, { method: 'POST', body: fd });
+    localStorage.setItem(`bukti-${currentNim}`, '1');
     await tampilkanNilai();
   } catch (e) {
     uploadErr(e.message);

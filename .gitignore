@@ -1,15 +1,9 @@
-﻿# Dependensi
-node_modules/
-
-# Data pribadi mahasiswa (jangan di-push)
-data.xlsx
-data.json
-bukti/*
-!bukti/.gitkeep
-
-# Lain-lain
+﻿node_modules/
+.wrangler/
+.dev.vars
 .env
 *.log
 .DS_Store
 Thumbs.db
 ~$*.xlsx
+data.json
