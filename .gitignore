@@ -7,3 +7,6 @@
 Thumbs.db
 ~$*.xlsx
 data.json
+
+# File gradebook sumber (jangan dipublikasikan)
+public/IS794*.xlsx
