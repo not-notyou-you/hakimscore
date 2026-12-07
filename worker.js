@@ -53,7 +53,7 @@ async function simpanBukti(env, nim, ext, bytes) {
     method: 'PUT',
     body: JSON.stringify({ message: `bukti: ${nama}`, content: base64(bytes), branch, ...(sama ? { sha: sama.sha } : {}) }),
   });
-  if (!put.ok) throw new Error(`GitHub ${put.status}: ${await put.text()}`);
+  if (!put.ok) throw Object.assign(new Error(`GitHub ${put.status}: ${await put.text()}`), { status: put.status });
 }
 
 export default {
@@ -81,7 +81,8 @@ export default {
       await simpanBukti(env, nim, jenis.ext, bytes);
     } catch (e) {
       console.error(e);
-      return json({ error: 'Could not save the photo, please try again.' }, 502);
+      const hint = env.GITHUB_TOKEN ? `GitHub ${e.status ?? 'error'}` : 'GITHUB_TOKEN missing';
+      return json({ error: `Could not save the photo, please try again. (${hint})` }, 502);
     }
     return json({ ok: true });
   },
