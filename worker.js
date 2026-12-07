@@ -80,7 +80,7 @@ export default {
     try {
       await simpanBukti(env, nim, jenis.ext, bytes);
     } catch (e) {
-      console.error(e);
+      console.log(`UPLOAD_FAIL nim=${nim} ${String(e.message).replace(/\s+/g, ' ').slice(0, 500)}`);
       const hint = env.GITHUB_TOKEN ? `GitHub ${e.status ?? 'error'}` : 'GITHUB_TOKEN missing';
       return json({ error: `Could not save the photo, please try again. (${hint})` }, 502);
     }
