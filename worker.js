@@ -25,7 +25,7 @@ async function github(env, path, init = {}) {
   return fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/contents/${path}`, {
     ...init,
     headers: {
-      authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      authorization: `Bearer ${String(env.GITHUB_TOKEN || '').trim().replace(/^["']|["']$/g, '')}`,
       accept: 'application/vnd.github+json',
       'user-agent': 'hakimscore-worker',
       ...(init.body ? { 'content-type': 'application/json' } : {}),
@@ -80,7 +80,10 @@ export default {
     try {
       await simpanBukti(env, nim, jenis.ext, bytes);
     } catch (e) {
-      console.log(`UPLOAD_FAIL nim=${nim} ${String(e.message).replace(/\s+/g, ' ').slice(0, 500)}`);
+      // Token shape only (kind + length), never its value.
+      const t = String(env.GITHUB_TOKEN || '');
+      const kind = /^github_pat_/.test(t.trim()) ? 'fine-grained' : /^gh[pousr]_/.test(t.trim()) ? 'classic' : 'unknown';
+      console.log(`UPLOAD_FAIL token=${kind} len=${t.length} trimmed=${t.trim().length} nim=${nim} ${String(e.message).replace(/\s+/g, ' ').slice(0, 500)}`);
       const hint = env.GITHUB_TOKEN ? `GitHub ${e.status ?? 'error'}` : 'GITHUB_TOKEN missing';
       return json({ error: `Could not save the photo, please try again. (${hint})` }, 502);
     }
