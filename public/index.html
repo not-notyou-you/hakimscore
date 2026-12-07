@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -11,52 +11,65 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-  <div class="outer-border"></div>
+  <div class="outer-border" aria-hidden="true"></div>
 
-  <div class="main-content">
+  <main class="main-content">
     <header class="neumorph-header fade-item" style="animation-delay: 0.2s">
       <h1 class="main-title">SCORE PRO MAX</h1>
       <p class="subtitle">by hakim ulinnuha</p>
     </header>
 
     <div id="progressBarContainer" class="progress-container fade-item" style="animation-delay: 0.5s">
-      <div class="progress-label">Overall average score</div>
-      <div class="progress-track">
+      <div class="progress-label" id="progressLabel">Overall average score</div>
+      <div class="progress-track" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
         <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
       </div>
       <div id="progressPercent" class="progress-percent">0%</div>
     </div>
 
-    <div class="search-card fade-item" style="animation-delay: 0.8s">
+    <form id="searchForm" class="search-card fade-item" style="animation-delay: 0.8s">
+      <label for="studentId" class="sr-only">Student ID (NIM)</label>
       <div class="input-group">
-        <input type="text" id="studentId" class="neumorph-input" placeholder="Enter your NIM" autocomplete="off" inputmode="numeric">
-        <button id="searchBtn" class="neumorph-btn">Check</button>
+        <input type="text" id="studentId" class="neumorph-input" placeholder="Enter your NIM" autocomplete="off" inputmode="numeric" required>
+        <button id="searchBtn" type="submit" class="neumorph-btn">Check</button>
       </div>
-    </div>
+    </form>
 
-    <div id="loadingArea" class="loading-area" style="display: none;">
+    <div id="loadingArea" class="loading-area" style="display: none;" role="status" aria-live="polite">
       <div class="loading-card neumorph-soft">
-        <div class="neumorph-spinner"></div>
+        <div class="neumorph-spinner" aria-hidden="true"></div>
         <p class="loading-text">Checking data...</p>
       </div>
     </div>
 
-    <!-- UNGGAH BUKTI -->
-    <div id="uploadArea" class="upload-area" style="display: none;">
+    <!-- UPLOAD PROOF -->
+    <section id="uploadArea" class="upload-area" style="display: none;" aria-labelledby="uploadTitle">
       <div class="upload-card">
-        <h2 class="upload-title">Upload proof first</h2>
-        <p class="upload-text">To see your score, upload a photo showing that you have submitted your rating. Image only, less than 1 MB.</p>
-        <label class="file-picker">
-          <input type="file" id="fotoInput" accept="image/*">
-          <span id="fotoLabel">Choose photo</span>
-        </label>
-        <img id="fotoPreview" class="foto-preview" alt="" style="display: none;">
-        <button id="uploadBtn" class="neumorph-btn" disabled>Upload</button>
-        <p id="uploadError" class="error-message" style="display: none;"></p>
+        <h2 id="uploadTitle" class="upload-title">Upload proof first</h2>
+        <ol class="upload-steps">
+          <li>Fill in the evaluation form at <a href="https://laborate.glide.page/" target="_blank" rel="noopener">laborate.glide.page</a>.</li>
+          <li>When you're done, take a screenshot showing it was submitted.</li>
+          <li>Upload that screenshot here (image only, less than 1 MB).</li>
+        </ol>
+        <div class="picker-row">
+          <label class="file-picker">
+            <input type="file" id="cameraInput" accept="image/*" capture="environment">
+            <span>Take photo</span>
+          </label>
+          <label class="file-picker">
+            <input type="file" id="fotoInput" accept="image/*">
+            <span>Choose from gallery</span>
+          </label>
+        </div>
+        <p id="fotoLabel" class="foto-name" aria-live="polite"></p>
+        <img id="fotoPreview" class="foto-preview" alt="Selected photo preview" style="display: none;">
+        <button id="uploadBtn" type="button" class="neumorph-btn" disabled>Upload</button>
+        <p id="uploadError" class="error-message" role="alert" style="display: none;"></p>
+        <button type="button" class="link-btn reset-btn">Check another NIM</button>
       </div>
-    </div>
+    </section>
 
-    <div id="resultArea" class="result-area" style="display: none;">
+    <section id="resultArea" class="result-area" style="display: none;" aria-live="polite">
       <div class="result-card neumorph-floating">
         <div class="student-info">
           <h2 id="studentName" class="student-name">-</h2>
@@ -64,20 +77,20 @@
         </div>
         <div id="feedbackBadge" class="feedback-badge"></div>
         <div class="chart-box">
-          <canvas id="weeklyChart"></canvas>
+          <canvas id="weeklyChart" role="img" aria-label="Weekly scores chart"></canvas>
         </div>
         <div class="scores-section">
           <div class="scores-list" id="scoresList"></div>
         </div>
       </div>
-    </div>
+    </section>
 
     <div id="errorArea" class="error-area" style="display: none;">
       <div class="error-card neumorph-soft">
-        <p class="error-message"></p>
+        <p class="error-message" role="alert"></p>
       </div>
     </div>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

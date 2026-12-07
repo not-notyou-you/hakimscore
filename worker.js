@@ -68,20 +68,20 @@ export default {
     try {
       file = (await request.formData()).get('foto');
     } catch {
-      return json({ error: 'Gagal membaca unggahan.' }, 400);
+      return json({ error: 'Could not read the upload.' }, 400);
     }
-    if (!file || typeof file === 'string') return json({ error: 'Pilih foto terlebih dahulu.' }, 400);
-    if (file.size >= MAX_SIZE) return json({ error: 'Ukuran foto harus kurang dari 1 MB.' }, 400);
+    if (!file || typeof file === 'string') return json({ error: 'Please choose a photo first.' }, 400);
+    if (file.size >= MAX_SIZE) return json({ error: 'Photo must be smaller than 1 MB.' }, 400);
 
     const bytes = new Uint8Array(await file.arrayBuffer());
     const jenis = JENIS_GAMBAR.find(j => j.cek(bytes));
-    if (!jenis) return json({ error: 'File harus berupa gambar (JPG, PNG, GIF, atau WebP).' }, 400);
+    if (!jenis) return json({ error: 'File must be an image (JPG, PNG, GIF, or WebP).' }, 400);
 
     try {
       await simpanBukti(env, nim, jenis.ext, bytes);
     } catch (e) {
       console.error(e);
-      return json({ error: 'Gagal menyimpan foto, coba lagi.' }, 502);
+      return json({ error: 'Could not save the photo, please try again.' }, 502);
     }
     return json({ ok: true });
   },

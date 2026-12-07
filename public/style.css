@@ -11,13 +11,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 3rem 2.5rem;
   position: relative;
 }
 
 /* BORDER NEUMORPHISM DEKORATIF */
 .outer-border {
-  position: fixed;
+  position: absolute;
   top: 20px;
   left: 20px;
   right: 20px;
@@ -70,7 +70,7 @@ body {
 .subtitle {
   font-size: 0.9rem;
   font-weight: 500;
-  color: #6b7f9b;
+  color: #4b5d75;
   letter-spacing: 1px;
   margin-top: 0.5rem;
   text-shadow: -1px -1px 2px #ffffff, 1px 1px 2px #9aa7bd;
@@ -92,7 +92,7 @@ body {
 .progress-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4a6a8a;
+  color: #3d5a78;
   letter-spacing: 0.5px;
 }
 .progress-track {
@@ -115,7 +115,7 @@ body {
 .progress-percent {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #4a90e2;
+  color: #2f6fc0;
   background: #e0e5ec;
   padding: 0.2rem 0.7rem;
   border-radius: 2rem;
@@ -208,7 +208,7 @@ body {
   to { transform: rotate(360deg); }
 }
 .loading-text {
-  color: #4a6a8a;
+  color: #3d5a78;
   font-weight: 500;
 }
 
@@ -223,9 +223,11 @@ body {
   padding: 1.8rem;
   transition: transform 0.3s ease, box-shadow 0.3s;
 }
+@media (hover: hover) {
 .result-card:hover {
   transform: translateY(-6px);
   box-shadow: -20px -20px 30px #ffffff, 20px 20px 30px #9aa7bd;
+}
 }
 @keyframes riseUp {
   0% { opacity: 0; transform: translateY(30px) scale(0.96); }
@@ -239,7 +241,7 @@ body {
 .student-class {
   font-size: 1rem;
   font-weight: 500;
-  color: #5f7f9e;
+  color: #44607c;
   margin-top: 0.3rem;
   border-left: 4px solid #4a90e2;
   padding-left: 0.7rem;
@@ -253,9 +255,9 @@ body {
   text-align: center;
   font-weight: 600;
 }
-.feedback-badge.excellent { color: #4a90e2; }
-.feedback-badge.great { color: #5f8f6f; }
-.feedback-badge.keep { color: #b0804a; }
+.feedback-badge.excellent { color: #2f6fc0; }
+.feedback-badge.great { color: #3f7552; }
+.feedback-badge.keep { color: #8a5a22; }
 
 .scores-section {
   margin-top: 1rem;
@@ -288,7 +290,7 @@ body {
 .score-count {
   font-size: 1.8rem;
   font-weight: 800;
-  color: #4a90e2;
+  color: #2f6fc0;
   background: #e0e5ec;
   padding: 0.2rem 1rem;
   border-radius: 2rem;
@@ -305,7 +307,7 @@ body {
   animation: fadeSlide 0.4s ease;
 }
 .error-message {
-  color: #c76e6e;
+  color: #b03a3a;
   font-weight: 500;
 }
 @keyframes fadeSlide {
@@ -350,13 +352,13 @@ body {
   animation: fadeSlide 0.4s ease;
 }
 .upload-title { font-size: 1.4rem; font-weight: 700; color: #1e2f3f; }
-.upload-text { color: #5f7f9e; font-size: 0.95rem; line-height: 1.5; }
+.upload-text { color: #44607c; font-size: 0.95rem; line-height: 1.5; }
 .file-picker {
   padding: 1rem 1.5rem;
   border-radius: 3rem;
   background: #e0e5ec;
   box-shadow: inset -4px -4px 8px #ffffff, inset 4px 4px 8px #9aa7bd;
-  color: #4a6a8a;
+  color: #3d5a78;
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
@@ -373,3 +375,160 @@ body {
 }
 .upload-card .neumorph-btn { flex: none; }
 .neumorph-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* AKSESIBILITAS & TOMBOL TAMBAHAN */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.neumorph-input::placeholder { color: #5a6b82; }
+:focus-visible { outline: 3px solid #2f6fc0; outline-offset: 3px; }
+.picker-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.picker-row .file-picker { flex: 1; min-width: 140px; }
+.foto-name { color: #3d5a78; font-size: 0.9rem; word-break: break-all; }
+.foto-name:empty { display: none; }
+.link-btn {
+  background: none; border: none; color: #2f6fc0; font: inherit; font-weight: 600;
+  text-decoration: underline; cursor: pointer; padding: 0.25rem; align-self: center;
+}
+
+/* ---------- TABLET PORTRAIT: satu kolom, dipadatkan ---------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .main-content { gap: 1.5rem; }
+  .scores-list { flex-direction: row; }
+  .score-row { flex: 1; }
+  .chart-box { height: 300px; }
+}
+
+/* ---------- TABLET LANDSCAPE & DESKTOP: dashboard setelah nilai muncul ---------- */
+@media (min-width: 900px) and (min-height: 560px) {
+  body.has-result {
+    height: 100vh;
+    overflow: hidden;
+    padding: 2.5rem 3rem;
+  }
+  body.has-result .main-content {
+    max-width: 1280px;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "header   header   search"
+      "info     progress scores"
+      "feedback progress scores"
+      "chart    chart    chart";
+    gap: 1.25rem 1.5rem;
+    align-items: stretch;
+  }
+  body.has-result .result-area,
+  body.has-result .result-card { display: contents !important; }
+
+  /* bar atas */
+  body.has-result .neumorph-header { grid-area: header; margin: 0; text-align: left; align-self: center; }
+  body.has-result .main-title { font-size: 1.9rem; }
+  body.has-result .subtitle { margin-top: 0.2rem; }
+  body.has-result .search-card { grid-area: search; align-self: center; }
+
+  /* kartu ringkasan */
+  body.has-result .student-info {
+    grid-area: info;
+    padding: 1.1rem 1.4rem 0.6rem;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: #e0e5ec;
+  }
+  body.has-result .student-name { font-size: 1.45rem; line-height: 1.2; }
+  body.has-result .feedback-badge { grid-area: feedback; margin: 0; align-self: start; }
+  body.has-result .progress-container {
+    grid-area: progress;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.7rem;
+    border-radius: 1.5rem;
+    padding: 1.1rem 1.3rem;
+    text-align: center;
+  }
+  body.has-result .progress-track { flex: none; min-width: 0; width: 100%; }
+  body.has-result .progress-percent { align-self: center; font-size: 1.5rem; padding: 0.2rem 1rem; }
+  body.has-result .scores-section { grid-area: scores; margin: 0; }
+  body.has-result .scores-list { flex-direction: row; height: 100%; }
+  body.has-result .score-row {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+    padding: 1rem;
+  }
+  body.has-result .subject { font-size: 1rem; }
+  body.has-result .score-count { font-size: 1.8rem; }
+
+  /* grafik */
+  body.has-result .chart-box {
+    grid-area: chart;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 1.4rem 1.75rem;
+    border-radius: 2rem;
+    box-shadow: -14px -14px 22px #ffffff, 14px 14px 22px #9aa7bd;
+    position: relative;
+  }
+  /* kanvas mengikuti ukuran sel grid, bukan sebaliknya */
+  body.has-result .chart-box canvas {
+    position: absolute;
+    inset: 1.4rem 1.75rem;
+  }
+
+  /* masuk bertahap */
+  body.has-result .student-info,
+  body.has-result .feedback-badge,
+  body.has-result .progress-container,
+  body.has-result .score-row,
+  body.has-result .chart-box {
+    animation: dashIn 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+  body.has-result .student-info,
+  body.has-result .feedback-badge   { animation-delay: 0.45s; }
+  body.has-result .progress-container { animation-delay: 0.55s; }
+  body.has-result .chart-box         { animation-delay: 0.9s; }
+}
+@keyframes dashIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.has-result * { animation: none !important; }
+}
+
+/* ---------- PONSEL: tanpa bingkai, grafik selebar layar ---------- */
+@media (max-width: 599px) {
+  body { padding: 1.75rem 1rem 2rem; }
+  .outer-border { display: none; }
+  /* kartu hasil dilebur: isi mengalir langsung di halaman */
+  .neumorph-floating,
+  .result-card:hover { padding: 0.25rem 0.25rem 0; background: transparent; box-shadow: none; transform: none; }
+  .chart-box {
+    /* keluar dari padding body (1rem) agar menempel ke tepi layar */
+    margin: 1.25rem -1.25rem;
+    height: 320px;
+    padding: 0.75rem 0.5rem 0.5rem;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* LANGKAH UNGGAH BUKTI */
+.upload-steps {
+  text-align: left;
+  color: #3d5a78;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.upload-steps a { color: #2f6fc0; font-weight: 700; }
