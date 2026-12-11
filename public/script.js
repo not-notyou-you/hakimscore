@@ -40,7 +40,8 @@ async function loadData() {
 }
 
 function findStudent(data, nim) {
-  const own = data.filter(r => String(r.NIM).trim() === nim);
+  const key = s => String(s).trim().replace(/^0+/, '');
+  const own = data.filter(r => key(r.NIM) === key(nim));
   if (!own.length) return null;
   return {
     name: own[0].nama,
